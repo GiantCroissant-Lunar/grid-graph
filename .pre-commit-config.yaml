@@ -1,0 +1,17 @@
+# Pre-commit configuration
+# See https://pre-commit.com
+
+repos:
+  # Workspace hygiene: disallow absolute workspace .agent paths in agent docs
+  - repo: local
+    hooks:
+      - id: no-absolute-workspace-agent-paths
+        name: Disallow absolute workspace .agent paths
+        entry: plate-validate-no-absolute-workspace-paths
+        language: system
+        files: |-
+          (?x)
+            (^AGENTS\.md$)
+            |(^CLAUDE\.md$)
+            |(^\.github/copilot-instructions\.md$)
+            |(^\.windsurf/.*)
