@@ -15,25 +15,32 @@ Grid-Graph is a terminal user interface (TUI) application for creating, editing,
 
 - **Cross-platform**: Works on Windows, macOS, and Linux
 - **Terminal-based**: No GUI required, works over SSH
-- **Graph algorithms**: Built-in pathfinding, cycle detection, connectivity analysis
-- **Portable format**: Save/load in GraphML format
-- **Keyboard-first**: All operations accessible via shortcuts
+- **Interactive editing**: Mouse and keyboard support with undo/redo
+- **Graph algorithms**: Dijkstra shortest path, BFS, cycle detection, strongly connected components
+- **Property editor**: Split-screen layout with dynamic property editing
+- **Portable format**: Save/load in GraphML + JSON metadata
+- **Keyboard-first**: All operations accessible via shortcuts (F1-F3, arrow keys, etc.)
+- **Visual feedback**: Multiple node styles (normal, selected, highlighted)
 
 ---
 
 ## Project Status
 
-**Current Phase**: Phase 0 - Foundation ✓
+**Current Phase**: Phase 10 - Polish & Documentation 🚧
 
 | Phase | Status | Description |
 |-------|--------|-------------|
 | Phase 0 | ✓ Complete | Project setup and infrastructure |
-| Phase 1 | 🚧 Next | Core domain model (GraphModel, NodeMetadata) |
-| Phase 2 | Planned | Command pattern & undo/redo |
-| Phase 3-6 | Planned | Terminal.Gui integration (rendering, interaction) |
-| Phase 7 | Planned | Serialization (save/load) |
-| Phase 8-9 | Planned | Property editor & algorithm visualization |
-| Phase 10 | Planned | Polish & documentation |
+| Phase 1 | ✓ Complete | Core domain model (GraphModel, NodeMetadata) |
+| Phase 2 | ✓ Complete | Command pattern & undo/redo |
+| Phase 3 | ✓ Complete | Terminal.Gui integration (basic rendering) |
+| Phase 4 | ✓ Complete | Connection rendering with routing |
+| Phase 5 | ✓ Complete | Mouse interaction (click, drag, context menu) |
+| Phase 6 | ✓ Complete | Keyboard shortcuts & command palette |
+| Phase 7 | ✓ Complete | Serialization (GraphML + JSON metadata) |
+| Phase 8 | ✓ Complete | Property editor (split-screen layout) |
+| Phase 9 | ✓ Complete | Algorithm visualization (Dijkstra, BFS, cycles, SCC) |
+| Phase 10 | 🚧 Current | Polish & documentation |
 
 See [RFC-003: Implementation Roadmap](docs/RFC-003-implementation-roadmap.md) for details.
 
@@ -128,23 +135,28 @@ See [RFC-002: Architecture](docs/RFC-002-architecture.md) for detailed design.
 
 ## Development
 
-### Phase 0 Checklist ✓
+### All Phases Complete ✓
 
-- [x] Project structure created
-- [x] NuGet packages configured
-- [x] Build system working
-- [x] Hello world application runs
-- [x] Documentation (RFCs) complete
+**Phase 1-9 Features:**
+- ✓ GraphModel with ModernSatsuma integration (154 tests passing)
+- ✓ Command pattern with undo/redo (50-level stack)
+- ✓ Terminal.Gui rendering with Unicode box-drawing
+- ✓ Connection routing (Manhattan style with arrows)
+- ✓ Mouse interaction (click, drag, selection)
+- ✓ Keyboard shortcuts and command palette
+- ✓ GraphML + JSON serialization
+- ✓ Split-screen property editor
+- ✓ Algorithm visualization (4 algorithms)
 
-### Next: Phase 1 - Core Domain Model
+### Current: Phase 10 - Polish & Documentation
 
-Implement the core graph model:
-- `GraphModel` (wrapper around ModernSatsuma)
-- `NodeMetadata` (UI-specific properties)
-- `NodeMetadataRepository` (in-memory storage)
-- Unit tests (80%+ coverage)
+Finalizing for v1.0 release:
+- Documentation (user guide, API docs)
+- Example graphs
+- Performance optimization
+- Release preparation
 
-See [Phase 1 details](docs/RFC-003-implementation-roadmap.md#phase-1-core-domain-model-week-3) for implementation guide.
+See [Phase 10 details](docs/RFC-003-implementation-roadmap.md#phase-10-polish--documentation-week-14-15) for checklist.
 
 ---
 
@@ -206,25 +218,29 @@ Based on:
 
 ## Roadmap
 
-### v0.1.0 (Current - Phase 0)
-- ✓ Project setup and foundation
+### v1.0.0 (Current - Phase 10) 🚧
+- ✓ All core features implemented (Phases 0-9)
+- 🚧 Documentation and polish (Phase 10)
+- 154 tests passing
+- Ready for initial release
 
-### v0.2.0 (Phases 1-3)
-- Core domain model
-- Command pattern & undo/redo
-- Basic node rendering
+### v1.1.0 (Future)
+- Tabbed interface (multiple graphs)
+- Themes (color schemes)
+- Grid snapping options
+- More algorithms (A*, network flow)
 
-### v0.5.0 (Phases 4-7)
-- Connection rendering
-- Mouse & keyboard interaction
-- Save/load functionality
+### v1.2.0 (Future)
+- Plugin system (custom node types)
+- Scripting support (C# scripts)
+- Graph diff/merge
 
-### v1.0.0 (Phases 8-10)
-- Property editor
-- Algorithm visualization
-- Polish & documentation
+### v2.0.0 (Future)
+- Nested graphs (sub-graphs)
+- Real-time collaboration
+- Web interface (Blazor)
 
-See [RFC-001](docs/RFC-001-project-overview.md) for post-1.0 roadmap.
+See [RFC-001](docs/RFC-001-project-overview.md) for detailed post-1.0 roadmap.
 
 ---
 
